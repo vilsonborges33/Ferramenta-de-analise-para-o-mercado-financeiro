@@ -79,7 +79,7 @@
 | Dados de Mercado (API) | A confirmar | Sim | A confirmar | Avaliar se a brapi não servir |
 | Alpha Vantage | Grátis (25 req./dia) a US$ 250/mês | Parcial | Plano grátis possivelmente não comercial | Cobertura B3 fraca; não recomendada |
 | Yahoo / yfinance | Grátis | Sim | **Não**: o próprio projeto diz "uso pessoal" | Descartada |
-| Status Invest, Ward e similares | — | — | **Proibido** (scraping) | Descartados |
+| Sites de análise de terceiros | — | — | **Proibido** (scraping) | Descartados |
 
 **Proposta:** Fase 1 com brapi gratuito + COTAHIST para preços. Proventos exigem brapi pago (ou outra fonte), o que depende da sua aprovação.
 

@@ -47,7 +47,7 @@ def test_alavancagem_vacancia_e_retornos():
     assert m.alavancagem(128, 1000).valor == pytest.approx(0.128)
     assert not m.alavancagem(1, 0).disponivel
     # HGLG11 em 09/2026 (informe CVM): R$ 1.289,6 mi de passivo, dos quais R$ 53,4 mi de rendimentos a
-    # distribuir e R$ 3,4 mi de taxas; R$ 8.835,7 mi de ativo → 13,95%, como na Ward.
+    # distribuir e R$ 3,4 mi de taxas; R$ 8.835,7 mi de ativo → 13,95%.
     extras = {"Rendimentos_Distribuir": "53364083.37", "Taxa_Administracao_Pagar": "3367664.80",
               "Obrigacoes_Securitizacao_Recebiveis": "658265359.42"}
     assert m.passivo_nao_oneroso(extras) == pytest.approx(56731748.17)

@@ -35,7 +35,7 @@ ou autor que a fundamenta, a fonte e a data do dado. **Não constitui recomenda�
 - **Testes:** 207 no backend e 9 no frontend.
 - **Desenvolvimento assistido por IA:** código escrito com o Claude Code, a partir da especificação do autor.
 
-O projeto roda localmente e não tem versão pública hospedada: as cotações vêm do Yahoo Finance e são só para uso pessoal.
+O projeto roda localmente e não tem versão pública hospedada.
 
 Documentação: `docs/ESPECIFICACAO.md` (escopo), `docs/ARQUITETURA.md`, `docs/DECISOES.md`,
 `docs/FONTES_DE_DADOS.md`.
