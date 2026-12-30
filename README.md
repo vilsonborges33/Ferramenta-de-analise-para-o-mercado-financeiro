@@ -1,8 +1,41 @@
-# Análise de Ações e FIIs
+# Prumo — Análise de Ações e Fundos Imobiliários
 
-Ferramenta pessoal de análise fundamentalista de ações e fundos imobiliários da B3. Cada número
-mostra a fórmula, a referência (livro/autor) e a fonte e a data do dado bruto. **Não constitui
-recomendação de investimento.**
+Aplicação web de análise fundamentalista de ações e FIIs da B3 e de ações dos EUA. Cada número mostra a fórmula, o livro
+ou autor que a fundamenta, a fonte e a data do dado. **Não constitui recomendação de investimento.**
+
+![Painel do Prumo com indicadores econômicos e destaques do último pregão](docs/imagens/painel.jpg)
+
+## O que ela faz
+
+- **Página de cada ativo:** cotação, indicadores, dividendos, histórico e, nos FIIs, vacância, imóveis e endividamento.
+- **Rankings com filtros:** métodos de Graham, Bazin, Lynch e Greenblatt para ações e Gordon ajustado para FIIs, com
+  exportação em `.xlsx` e `.csv`.
+- **Valuation:** fluxo de caixa descontado, modelo de Gordon e preço teto, com premissas ajustáveis.
+- **Área do usuário:** carteira, diário de decisões e alertas.
+- **Calculadoras:** juros compostos, conversor de taxas e plano de aposentadoria.
+
+| Ranking de FIIs | Página de um fundo |
+|---|---|
+| ![Ranking de FIIs com filtros](docs/imagens/ranking-fiis.jpg) | ![Página do fundo HGLG11](docs/imagens/fundo-imobiliario.jpg) |
+| **Página de uma ação** | **Como cada número é calculado** |
+| ![Página da ação WEGE3](docs/imagens/acao.jpg) | ![Lista de métricas e fórmulas](docs/imagens/metodologia.jpg) |
+
+## Como foi construída
+
+| Camada | Tecnologias |
+|---|---|
+| Frontend | Next.js, React, TypeScript, Tailwind CSS, ECharts |
+| Backend | Python, FastAPI, SQLAlchemy, pandas |
+| Dados | PostgreSQL, Alembic, coleta agendada com APScheduler |
+| Infraestrutura | Docker Compose com quatro serviços |
+| Qualidade | pytest, Vitest, Playwright e Ruff |
+
+- **Coleta de fontes públicas:** CVM, Banco Central, Tesouro Transparente e SEC, com registro da origem de cada dado.
+- **Cálculo isolado:** as fórmulas são funções separadas do banco e da API, o que permite testá-las sozinhas.
+- **Testes:** 207 no backend e 9 no frontend.
+- **Desenvolvimento assistido por IA:** código escrito com o Claude Code, a partir da especificação do autor.
+
+O projeto roda localmente e não tem versão pública hospedada: as cotações vêm do Yahoo Finance e são só para uso pessoal.
 
 Documentação: `docs/ESPECIFICACAO.md` (escopo), `docs/ARQUITETURA.md`, `docs/DECISOES.md`,
 `docs/FONTES_DE_DADOS.md`.
