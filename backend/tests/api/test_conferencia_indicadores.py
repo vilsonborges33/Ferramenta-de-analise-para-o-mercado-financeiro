@@ -1,4 +1,4 @@
-"""Correções achadas na conferência com a Ward (10/11/2026): units, risco com proventos, cotações erradas do Yahoo,
+"""Correções achadas na conferência dos indicadores (10/11/2026): units, risco com proventos, cotações erradas do Yahoo,
 plano de contas das holdings, capital já sem tesouraria e recálculo que não para num ativo com problema."""
 
 from datetime import date, timedelta

@@ -16,9 +16,7 @@ A aplicação é uma ferramenta de análise. Ela **não emite recomendação de 
 
 ## CONTEXTO
 
-### Produto de referência: Ward (ward.app.br)
-
-O Ward é uma plataforma brasileira paga que já faz grande parte do que se quer. As funcionalidades abaixo foram levantadas nas páginas públicas e na estrutura do site. **Use-as como referência funcional, nunca como fonte de dados**: é proibido fazer scraping, chamar a API ou copiar textos, layout ou marca do Ward.
+### Funcionalidades previstas
 
 **Ferramentas gratuitas**
 - Calculadora de juros compostos.
@@ -103,7 +101,7 @@ Use esta stack, salvo se houver motivo técnico forte — nesse caso, proponha a
 ## ESCOPO E RESTRIÇÕES
 
 - Trabalhe somente dentro da pasta do projeto.
-- Não faça scraping de sites que proíbam isso nos termos de uso, inclusive o Ward e sites de análise pagos.
+- Não faça scraping de sites que proíbam isso nos termos de uso, inclusive sites de análise pagos.
 - Não grave chaves de API no código: use `.env` e mantenha um `.env.example` sem valores reais.
 - Não invente dados. Se um indicador não puder ser calculado com os dados disponíveis, mostre "dado indisponível" e o motivo — nunca um número estimado sem aviso.
 - Faça apenas o que está nesta especificação. Não acrescente funcionalidades, abstrações ou dependências não pedidas sem perguntar.

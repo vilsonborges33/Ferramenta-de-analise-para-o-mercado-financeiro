@@ -50,7 +50,7 @@ class FiltrosScreening:
 
 
 # Em bancos e seguradoras a dívida líquida/EBITDA e a margem líquida não se aplicam (não há EBITDA nem receita
-# no sentido de empresa comum): o filtro dessas colunas não reprova o ativo, como na Ward.
+# no sentido de empresa comum): o filtro dessas colunas não reprova o ativo.
 NAO_SE_APLICA_FINANCEIRAS = ("dl_ebitda", "margem_liquida")
 
 

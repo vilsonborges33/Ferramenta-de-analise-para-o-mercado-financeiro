@@ -37,7 +37,7 @@ EV/EBIT, EV/EBITDA, DL/EBITDA, ROIC e margem bruta não se aplicam a esses setor
 Não copiar os PDFs do FNET; guardar metadados e o link para o original.
 Motivo: termos de acesso automatizado não confirmados, além de economia de armazenamento.
 
-**D-010 — Não usar yfinance, Status Invest, Ward ou endpoints não oficiais do Tesouro** · 10/10/2026 · aprovada (exigência da especificação/termos de uso)
+**D-010 — Não usar yfinance, sites de terceiros ou endpoints não oficiais do Tesouro** · 10/10/2026 · aprovada (exigência da especificação/termos de uso)
 
 **D-011 — Arquivos brutos guardados em volume para auditoria** · 10/10/2026 · proposta
 Cada arquivo baixado fica em `dados_brutos/<fonte>/<data>/`, com o hash registrado em `lote_ingestao`.
@@ -117,7 +117,7 @@ Funcionou de primeira: cadastro CVM, FCA, DFP/ITR 2020–2026, informes de FII e
 - Página **Status dos dados**: último lote de cada fonte e contagens (ações com cotação, empresas com balanço etc.), para diagnosticar a carga sem usar o terminal.
 
 **D-025 — Proventos pela B3 (ações) e pelo FNET (FIIs)** · 11/10/2026 · aprovada (usuário escolheu as opções 1 e 2)
-- Fontes gratuitas e oficiais, para uso pessoal, em vez da brapi paga. Sites de terceiros (Status Invest, Investidor10, Fundamentus) continuam descartados por proibirem coleta automática.
+- Fontes gratuitas e oficiais, para uso pessoal, em vez da brapi paga. Sites de terceiros continuam descartados por proibirem coleta automática.
 - O vínculo do provento com o ticker é feito pelo ISIN (ações) ou pelo código de negociação/CNPJ do XML (FIIs).
 - A data de pagamento divulgada depois do anúncio é atualizada no reprocessamento.
 - Carga inicial: proventos B3 de todas as companhias e 13 meses de avisos do FNET. Atualização diária às 21h.
@@ -182,9 +182,7 @@ Solução:
 
 ## Fase 3 — Ranking completo (03/11/2026)
 
-**D-031 — Stock screening inspirado na Ward** · aprovada (usuário pediu para seguir com a recomendação)
-Referência de produto em `docs/REFERENCIA_WARD.md`. Só a organização foi aproveitada; textos, marca, paleta e dados são nossos.
-
+**D-031 — Stock screening** · aprovada (usuário pediu para seguir com a recomendação)
 A página "Mais baratas" vira **Ranking de ações** (`/screening/acoes`):
 - **Filtros por faixa** (mín./máx.): DY, P/L, P/VP, ROE, margem líquida, dívida líquida/EBITDA e liquidez. Também filtra por setor da CVM.
 - **Parâmetros dos métodos** editáveis: yield de Bazin, fator de Graham e multiplicador de Lynch.
@@ -193,7 +191,6 @@ A página "Mais baratas" vira **Ranking de ações** (`/screening/acoes`):
   - "Ranquear por" escolhe o método. Ações sem dado para esse método vão para o fim, em vez de sumir.
 - **Fórmula Mágica dentro do conjunto filtrado**, sem exclusões automáticas: quem decide o universo são os filtros do usuário.
 - **BESST** como filtro rápido: bancos, energia elétrica, saneamento, seguros e telecomunicações (Luiz Barsi). O setor é identificado pelo nome do setor da CVM.
-- **"Rank GD" da Ward não foi incluído:** é um método próprio da plataforma e não está nos 10 livros.
 - **Tabela:**
   - personalizar colunas;
   - ordenar clicando no cabeçalho (valores ausentes sempre no fim);
@@ -254,7 +251,7 @@ Diagnóstico do usuário em 04/11: nenhuma fonte rodou depois de 13/10, e o work
 ## Fase 4 — Valuation (04/11/2026)
 
 **D-035 — Valuation por ação, "Meus valuations" e DCF exportável** · aprovada (usuário pediu para seguir à Fase 4)
-A conferência da Fase 3 contra o Investidor 10 ficou pendente: este ambiente não acessa `investidor10.com.br`, `dados.cvm.gov.br` nem `query1.finance.yahoo.com`. Será feita quando o acesso for liberado.
+A conferência externa da Fase 3 ficou pendente: este ambiente não acessa `dados.cvm.gov.br` nem `query1.finance.yahoo.com`. Será feita quando o acesso for liberado.
 
 - **Página `/valuation/{ticker}`:** comparativo dos métodos com as premissas padrão (gráfico com a cotação marcada) e uma aba por método com premissas editáveis, recalculadas no backend.
   - **Preço teto projetivo (Bazin):** lucro projetado × payout ÷ ações ÷ yield mínimo.
@@ -367,12 +364,12 @@ Usa as tabelas `carteira`, `lancamento`, `arquivo_importacao`, `preco_medio_ajus
 - **Carteira:** por enquanto só aceita ativos da B3, porque consolidar reais e dólares exige câmbio. Fica para depois.
 - **Dividendos dos EUA (métrica a confirmar com o usuário):** DY pelo valor **bruto**; o texto avisa que os EUA retêm 30% na fonte para residentes no Brasil. A alternativa é mostrar o DY líquido de 30%, como fazemos com o JCP (15%).
 
-## Comparação com a Ward e Fase 8 (04/11/2026)
+## Conferência dos indicadores e Fase 8 (04/11/2026)
 
-**D-039 — Conferência com a Ward e correção de conta duplicada** · aprovada (usuário pediu a comparação)
-- Comparamos 5 ações e 1 FII com a Ward (detalhes em `docs/VALIDACAO_WARD.md`). PETR4, WEGE3 e ITUB4 batem (P/L, ROE, DY, margens, DL/EBITDA, EV).
+**D-039 — Conferência dos indicadores e correção de conta duplicada** · aprovada (usuário pediu a comparação)
+- Conferimos 5 ações e 1 FII com uma referência externa. PETR4, WEGE3 e ITUB4 batem (P/L, ROE, DY, margens, DL/EBITDA, EV).
 - **Erro encontrado e corrigido:** no ITR do 3T25 o Banco do Brasil entregou a conta "Atribuído aos Sócios da Controladora" duas vezes (3.09.01 zerada e 3.11.01 com o valor). A padronização pegava a zerada e o lucro de 12 meses ficava inflado (ROE 9,9% em vez de 6,6%). Agora uma conta zerada não esconde outra com valor (teste novo). Todas as empresas foram reprocessadas.
-- **Diferenças explicadas, sem mudança:** P/EBIT de empresas com ON e PN (usamos a cotação do próprio ticker, D-008; a Ward usa o valor de mercado); ações da VALE3 (usamos capital integralizado − tesouraria do ITR da CVM: 4,07 bi; a Ward usa 4,44 bi); DY de FII logo após o anúncio do rendimento (o Yahoo ainda não trazia o de 30/10). ROIC da PETR4, margem líquida da WEGE3 e alavancagem do MXRF11 diferem e ainda não foram investigados.
+- **Diferenças explicadas, sem mudança:** P/EBIT de empresas com ON e PN (usamos a cotação do próprio ticker, D-008; a referência usa o valor de mercado); ações da VALE3 (usamos capital integralizado − tesouraria do ITR da CVM: 4,07 bi; a referência usa 4,44 bi); DY de FII logo após o anúncio do rendimento (o Yahoo ainda não trazia o de 30/10). ROIC da PETR4, margem líquida da WEGE3 e alavancagem do MXRF11 diferem e ainda não foram investigados.
 
 **D-040 — Visual de terminal financeiro e artes próprias** · aprovada (pedido do usuário)
 - Tema escuro por padrão (azul-noite, números em fonte tabular/mono, verde e vermelho só para variação), com tema claro no botão do topo (fica salvo no navegador).
@@ -392,10 +389,9 @@ Usa as tabelas `carteira`, `lancamento`, `arquivo_importacao`, `preco_medio_ajus
 - Perdidos, sem backup: conta de usuário, carteiras, lançamentos, preços médios ajustados, favoritos, valuations salvos, diário e alertas. Os dados de mercado foram recarregados pelo worker (carga inicial automática).
 - Correções: trava no `conftest.py` (só aceita banco cujo nome termine em `_teste`; use `TEST_DATABASE_URL`), banco `analise_teste` criado, `alembic stamp head` depois de conferir que o esquema era idêntico ao das migrações.
 
-## Segunda conferência com a Ward (10/11/2026)
+## Segunda conferência dos indicadores (10/11/2026)
 
-**D-043 — Correções da segunda conferência** · aprovada (usuário pediu testes completos com a Ward como base)
-- Detalhes, números e o que ficou de fora em `docs/VALIDACAO_WARD.md`.
+**D-043 — Correções da segunda conferência** · aprovada (usuário pediu testes completos)
 - **Recálculo resiliente:** insumo vazio não derruba o cálculo, e a falha de um ativo fica no log sem parar os outros.
   Antes, um FII sem cotação deixava todos os indicadores parados.
 - **Risco sobre o retorno total:** volatilidade, retorno 12m e Sharpe usam o índice com proventos reinvestidos na
